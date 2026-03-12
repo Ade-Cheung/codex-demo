@@ -42,3 +42,8 @@ export function searchLocations(q) {
   const params = new URLSearchParams({ q });
   return request(`/spatial/search?${params.toString()}`);
 }
+
+
+export function fetchLayers() {
+  return request('/spatial/layers');
+}

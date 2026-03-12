@@ -87,3 +87,15 @@ export async function genericSpatialQuery({ lng, lat, radius = 1000, predicate =
 
   return getNearbyFeatures({ lat, lng, radius });
 }
+
+
+export async function getLayers() {
+  const query = `
+    SELECT DISTINCT category
+    FROM spatial_features
+    ORDER BY category;
+  `;
+
+  const { rows } = await pool.query(query);
+  return ['all', ...rows.map((row) => row.category)];
+}

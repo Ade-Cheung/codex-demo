@@ -2,11 +2,22 @@ import { Router } from 'express';
 import {
   genericSpatialQuery,
   getFeatures,
+  getLayers,
   getNearbyFeatures,
   searchFeatures
 } from '../services/geojsonService.js';
 
 const router = Router();
+
+
+router.get('/layers', async (_req, res, next) => {
+  try {
+    const data = await getLayers();
+    return res.json({ layers: data });
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.get('/features', async (req, res, next) => {
   try {

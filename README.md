@@ -69,6 +69,7 @@ npm run dev
 ## API Endpoints
 
 - `GET /api/health`
+- `GET /api/spatial/layers`
 - `GET /api/spatial/features?bbox=minX,minY,maxX,maxY&layer=all|landmark|park|infrastructure`
 - `GET /api/spatial/nearby?lat=40.758&lng=-73.985&radius=1000`
 - `GET /api/spatial/search?q=park`
