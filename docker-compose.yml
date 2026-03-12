@@ -1,0 +1,12 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: codex-demo-postgis
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: gis_user
+      POSTGRES_PASSWORD: gis_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./apps/backend/sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
